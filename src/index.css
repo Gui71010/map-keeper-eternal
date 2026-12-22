@@ -183,10 +183,21 @@
   .case-heading span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: hsl(var(--primary)); }
   .admin-inline { width: 100%; min-width: 0; background: transparent; border-bottom: 1px solid hsl(var(--border)); outline: none; }
   .admin-inline:focus { border-color: hsl(var(--primary)); }
+  .technical-panel { position: relative; transition: border-color 300ms, box-shadow 300ms; }
+  .technical-panel::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.8), hsl(var(--accent) / 0.6), transparent); background-size: 200% 100%; animation: signal-sweep 7s linear infinite; pointer-events: none; }
+  .technical-panel:hover { border-color: hsl(var(--primary) / 0.35); box-shadow: var(--shadow-console); }
+  .contact-channel { transition: transform 250ms, border-color 250ms, background-color 250ms; }
+  .contact-channel:hover { transform: translateX(4px); border-color: hsl(var(--primary) / 0.45); background: hsl(var(--secondary) / 0.45); }
+  .career-step h3 { transition: color 250ms; }
+  .career-step:hover h3 { color: hsl(var(--primary)); }
+  .pipeline-node { transition: transform 250ms, border-color 250ms; }
+  .pipeline-node:hover { transform: translateX(3px); border-color: hsl(var(--primary) / 0.45); }
+  .layer-card:hover { transform: translateY(-2px); }
 }
+@keyframes signal-sweep { to { background-position: -200% 0; } }
 @keyframes packet-flow { 0% { transform: translateY(0); } 100% { transform: translateY(50px); } }
 @keyframes cursor-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 @media (min-width: 1500px) { .hero-heading { font-size: 52px; } }
 @media (max-width: 1023px) { .hero-heading { font-size: 40px; } .portal-shell { padding-inline: 28px; } }
 @media (max-width: 639px) { .portal-shell { padding-inline: 20px; } .hero-heading { font-size: 30px; } .stat-cell:nth-child(3) { border-left: none; } .stat-cell:nth-child(n+3) { border-top: 1px solid hsl(var(--border)); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } .project-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } .project-card:hover, .contact-channel:hover, .pipeline-node:hover, .layer-card:hover { transform: none; } }

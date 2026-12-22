@@ -1,6 +1,6 @@
 # Current request
-- [x] Include current AeC position and balance Excel, Python and Power BI presentation.
-- [x] Remove web-app offerings and refine experience/process sections in the existing style.
-- [x] Add project image navigation to cards and case studies; gallery tests passed.
-- [x] Verify presentation, navigation and smaller-screen layout.
+- [ ] Add professional career summary and strategic AI presentation.
+- [ ] Refine contact presentation and modern restrained visual effects.
+- [ ] Fill T-SQL/Python categories — awaiting choice between labelled demonstrations and real project details.
+- [ ] Verify desktop/mobile presentation and existing tests.
 - [ ] Fix only the three selected access-rule findings — awaiting approval to replace admin sign-in and restrict message visibility.

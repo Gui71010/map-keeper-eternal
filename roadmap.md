@@ -1,5 +1,4 @@
-# Portfolio refinement
-- [ ] Enterprise visual system and navigation with global search.
-- [ ] Professional overview, architecture stack and project showcase.
-- [ ] Filterable project studies and refined automation/contact presentation.
-- [ ] Verify navigation, search, project details and mobile layout.
+# Current request
+- [x] Highlight Excel analysis and refine overview/technical stack layout.
+- [x] Verify overview, navigation and technical stack.
+- [ ] Fix only the three selected access-rule findings — awaiting approval to replace admin sign-in and restrict message visibility.

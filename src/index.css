@@ -166,8 +166,8 @@
 @layer components {
   .portal-shell { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: 48px; }
   .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: hsl(var(--muted-foreground)); }
-  .hero-heading { font-size: 44px; line-height: 1.2; letter-spacing: 0; }
-  .architecture-console { border: 1px solid hsl(var(--border)); border-radius: 6px; overflow: hidden; background: hsl(var(--card)); box-shadow: var(--shadow-console); }
+  .hero-heading { font-size: 44px; line-height: 1.14; letter-spacing: -0.025em; }
+  .architecture-console { border: 1px solid hsl(var(--border)); border-radius: 12px; overflow: hidden; background: hsl(var(--card)); box-shadow: var(--shadow-console); }
   .console-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 20px; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: hsl(var(--muted-foreground)); background: hsl(var(--secondary) / 0.3); }
   .console-grid { background-image: linear-gradient(hsl(var(--border) / 0.32) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.32) 1px, transparent 1px); background-size: 22px 22px; }
   .flow-connector { position: relative; overflow: hidden; }

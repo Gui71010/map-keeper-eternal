@@ -24,6 +24,10 @@ export interface Report {
   link?: string;
   eligibleAreas?: string[];
   tools?: string[];
+  demonstration?: boolean;
+  highlights?: string[];
+  sampleCode?: string;
+  sampleCodeFilename?: string;
 }
 
 export interface Project {
@@ -173,6 +177,154 @@ interface AdminContextType {
   removeRqReport: (id: string) => void;
 }
 
+export const DEMONSTRATION_REPORTS: Report[] = [
+  {
+    id: 'demo-sql-funil',
+    name: 'Modelagem de Funil Admissional',
+    creatorId: '3',
+    description: 'Estudo demonstrativo de uma consulta T-SQL para consolidar candidatos por etapa do funil. O exemplo usa CTEs, agregações condicionais e uma estrutura de dados totalmente fictícia.',
+    images: [],
+    metrics: [],
+    tools: ['T-SQL', 'SQL Server', 'Modelagem de Dados'],
+    demonstration: true,
+    highlights: ['Organização da consulta em CTEs por etapa', 'Agregações condicionais para comparar indicadores', 'Estrutura preparada para receber parâmetros de período'],
+    sampleCodeFilename: 'funil_admissional_demo.sql',
+    sampleCode: `-- Estudo demonstrativo com estruturas e dados fictícios
+DECLARE @data_inicio date = '2026-01-01';
+DECLARE @data_fim date = '2026-12-31';
+
+WITH eventos_validos AS (
+    SELECT
+        candidato_id,
+        etapa,
+        data_evento,
+        ROW_NUMBER() OVER (
+            PARTITION BY candidato_id, etapa
+            ORDER BY data_evento DESC
+        ) AS sequencia
+    FROM demo.eventos_funil
+    WHERE data_evento BETWEEN @data_inicio AND @data_fim
+),
+funil AS (
+    SELECT candidato_id, etapa
+    FROM eventos_validos
+    WHERE sequencia = 1
+)
+SELECT
+    COUNT(DISTINCT candidato_id) AS candidatos,
+    COUNT(DISTINCT CASE WHEN etapa = 'Entrevista' THEN candidato_id END) AS entrevistas,
+    COUNT(DISTINCT CASE WHEN etapa = 'Aprovado' THEN candidato_id END) AS aprovados,
+    COUNT(DISTINCT CASE WHEN etapa = 'Contratado' THEN candidato_id END) AS contratados
+FROM funil;`,
+  },
+  {
+    id: 'demo-sql-qualidade',
+    name: 'Reconciliação e Qualidade de Dados',
+    creatorId: '3',
+    description: 'Exemplo demonstrativo de validação em T-SQL para localizar registros duplicados e divergências entre duas bases fictícias antes da atualização de um relatório.',
+    images: [],
+    metrics: [],
+    tools: ['T-SQL', 'ETL', 'Data Quality'],
+    demonstration: true,
+    highlights: ['Identificação de duplicidades com funções de janela', 'Comparação entre origem e destino', 'Separação dos registros para revisão antes da carga'],
+    sampleCodeFilename: 'qualidade_dados_demo.sql',
+    sampleCode: `-- Estudo demonstrativo: nenhuma tabela representa dados reais
+WITH origem_deduplicada AS (
+    SELECT
+        registro_id,
+        chave_externa,
+        valor,
+        data_atualizacao,
+        ROW_NUMBER() OVER (
+            PARTITION BY chave_externa
+            ORDER BY data_atualizacao DESC
+        ) AS prioridade
+    FROM demo.base_origem
+),
+divergencias AS (
+    SELECT
+        o.chave_externa,
+        o.valor AS valor_origem,
+        d.valor AS valor_destino
+    FROM origem_deduplicada o
+    LEFT JOIN demo.base_destino d
+        ON d.chave_externa = o.chave_externa
+    WHERE o.prioridade = 1
+      AND (d.chave_externa IS NULL OR o.valor <> d.valor)
+)
+SELECT *
+FROM divergencias
+ORDER BY chave_externa;`,
+  },
+  {
+    id: 'demo-python-pandas',
+    name: 'Consolidação de Bases com Pandas',
+    creatorId: '3',
+    description: 'Estudo demonstrativo de automação em Python para combinar arquivos fictícios, padronizar colunas e gerar uma base consolidada para análise.',
+    images: [],
+    metrics: [],
+    tools: ['Python', 'Pandas', 'Automação'],
+    demonstration: true,
+    highlights: ['Leitura e concatenação de múltiplos arquivos', 'Padronização de nomes e remoção de duplicidades', 'Geração de uma saída pronta para análise'],
+    sampleCodeFilename: 'consolidar_bases_demo.py',
+    sampleCode: `from pathlib import Path
+import pandas as pd
+
+# Exemplo demonstrativo com arquivos e colunas fictícias
+pasta = Path("dados_exemplo")
+arquivos = sorted(pasta.glob("*.csv"))
+
+bases = [pd.read_csv(arquivo) for arquivo in arquivos]
+consolidado = pd.concat(bases, ignore_index=True)
+
+consolidado.columns = (
+    consolidado.columns
+    .str.strip()
+    .str.lower()
+    .str.replace(" ", "_")
+)
+
+consolidado = consolidado.drop_duplicates(subset=["registro_id"])
+consolidado.to_csv("base_consolidada_exemplo.csv", index=False)`,
+  },
+  {
+    id: 'demo-python-playwright',
+    name: 'Coleta Web Estruturada',
+    creatorId: '3',
+    description: 'Exemplo conceitual de automação com Python e Playwright para ler linhas de uma tabela em uma página fictícia e organizar o resultado em uma estrutura de dados.',
+    images: [],
+    metrics: [],
+    tools: ['Python', 'Playwright', 'RPA'],
+    demonstration: true,
+    highlights: ['Navegação automatizada em uma página de exemplo', 'Extração estruturada de linhas e colunas', 'Código conceitual sem conexão com sistemas reais'],
+    sampleCodeFilename: 'coleta_web_demo.py',
+    sampleCode: `import asyncio
+from playwright.async_api import async_playwright
+
+async def coletar_tabela():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        page = await browser.new_page()
+
+        # Endereço reservado apenas para demonstração conceitual
+        await page.goto("https://example.com")
+        linhas = page.locator("table tbody tr")
+        resultado = []
+
+        for indice in range(await linhas.count()):
+            colunas = linhas.nth(indice).locator("td")
+            resultado.append([
+                (await colunas.nth(coluna).inner_text()).strip()
+                for coluna in range(await colunas.count())
+            ])
+
+        await browser.close()
+        return resultado
+
+asyncio.run(coletar_tabela())`,
+  },
+];
+
 const DEFAULT_CONTENT: SiteContent = {
   areaDescription:
     'Nossa área de Business Intelligence atua dentro da Diretoria de Pessoas, sendo responsável por transformar dados em insights estratégicos para a tomada de decisão. A equipe é composta por analistas especializados em diferentes squads, cada um focado em uma vertical do negócio.',
@@ -222,6 +374,7 @@ const DEFAULT_CONTENT: SiteContent = {
     { id: '2', name: 'Treinamento Corporativo', creatorId: '1', description: 'Acompanhamento de horas de treinamento e eficácia dos programas.', images: [], metrics: ['Horas Totais: 5.200', 'Participantes: 1.340'], link: '', eligibleAreas: [] },
     { id: '3', name: 'Indicadores de Saúde', creatorId: '2', description: 'Relatório de medicina ocupacional com indicadores de saúde dos colaboradores.', images: [], metrics: ['Exames Realizados: 3.800', 'Atestados: 420'], link: '', eligibleAreas: [] },
     { id: '4', name: 'Headcount Corporativo', creatorId: '4', description: 'Análise de headcount e movimentações de pessoal.', images: [], metrics: ['Headcount: 8.500', 'Turnover: 2.3%'], link: '', eligibleAreas: [] },
+    ...DEMONSTRATION_REPORTS,
   ],
   projects: [
     { id: '1', title: 'Dashboard de People Analytics', description: 'Painel centralizado com indicadores estratégicos de RH.', imageUrl: '' },

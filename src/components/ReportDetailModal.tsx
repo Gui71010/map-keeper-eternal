@@ -138,6 +138,21 @@ const ReportDetailModal = ({ report, creatorName, onClose, showMetrics = true, o
               )}
             </div>
 
+            {isAdmin && report.demonstration && (
+              <div className="space-y-4 rounded-2xl border border-border/30 p-5">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Conteúdo do estudo demonstrativo</p>
+                <label className="block text-xs text-muted-foreground">Destaques técnicos (um por linha)
+                  <textarea className="mt-2 min-h-[90px] w-full rounded-xl border border-border bg-background p-3 text-sm text-foreground" value={(report.highlights || []).join('\n')} onChange={(e) => updateReport(report.id, { highlights: e.target.value.split('\n').filter(Boolean) })} />
+                </label>
+                <label className="block text-xs text-muted-foreground">Nome do arquivo de código
+                  <input className="mt-2 w-full rounded-xl border border-border bg-background p-3 text-sm text-foreground" value={report.sampleCodeFilename || ''} onChange={(e) => updateReport(report.id, { sampleCodeFilename: e.target.value })} />
+                </label>
+                <label className="block text-xs text-muted-foreground">Código demonstrativo
+                  <textarea className="mt-2 min-h-[220px] w-full rounded-xl border border-border bg-background p-3 font-mono text-xs text-foreground" value={report.sampleCode || ''} onChange={(e) => updateReport(report.id, { sampleCode: e.target.value })} />
+                </label>
+              </div>
+            )}
+
             {/* Eligible areas */}
             <div className="rounded-2xl p-5 border-2 border-fuchsia-500/30" style={{ background: 'linear-gradient(135deg, hsl(290, 60%, 14% / 0.55), hsl(260, 50%, 12% / 0.55))' }}>
               <div className="flex items-center gap-3 mb-4">

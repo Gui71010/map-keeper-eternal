@@ -1,8 +1,8 @@
 # Current request
-- [ ] Remove category scroll arrows and add Excel filtering.
-- [ ] Add illustrated editable Excel, SQL and Python demonstration studies.
-- [ ] Enrich About Me with photo editing, age and modern effects.
-- [ ] Verify filters, images and desktop/mobile layout.
+- [x] Remove category scroll arrows and add Excel filtering.
+- [x] Add illustrated editable Excel, SQL and Python demonstration studies.
+- [x] Enrich About Me with photo editing, age and modern effects.
+- [x] Verify filters, images and desktop/mobile layout.
 - [x] Add professional career summary and strategic AI presentation.
 - [x] Refine contact presentation and modern restrained visual effects.
 - [x] Fill T-SQL/Python categories with clearly labelled demonstration projects.

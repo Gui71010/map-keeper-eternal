@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import pipelineArtwork from '@/assets/portfolio/pipelines.asset.json';
+import excelArtwork from '@/assets/portfolio/excel.asset.json';
 import { supabase } from '@/integrations/supabase/client';
 
 export interface Analyst {
@@ -141,6 +143,8 @@ interface SiteContent {
   profileBio: string;
   profileShortBio: string;
   profilePhoto: string;
+  profileAge: string;
+  aboutMePhoto: string;
   aboutMeTitle: string;
   aboutMeText: string;
   linkedinUrl: string;
@@ -178,12 +182,17 @@ interface AdminContextType {
 }
 
 export const DEMONSTRATION_REPORTS: Report[] = [
+  {"id": "demo-excel-operacional", "name": "Painel Operacional em Excel", "creatorId": "3", "description": "Estudo de relatório operacional com visão de volume, evolução mensal e comparativos por equipe. Dados fictícios para explorar a apresentação dos indicadores.", "images": [excelArtwork.url], "metrics": [], "tools": ["Excel"], "demonstration": true, "highlights": ["Organização da base para análise", "Comparação de períodos e equipes", "Visualização de indicadores em relatório"]},
+  {"id": "demo-excel-consolidacao", "name": "Consolidação de Relatórios em Excel", "creatorId": "3", "description": "Estudo de organização de bases e construção de um relatório gerencial em Excel, com dados fictícios e visão consolidada.", "images": [excelArtwork.url], "metrics": [], "tools": ["Excel"], "demonstration": true, "highlights": ["Padronização de colunas", "Validação da base consolidada", "Relatório gerencial para leitura executiva"]},
+  {"id": "demo-sql-historico", "name": "Histórico de Indicadores em T-SQL", "creatorId": "3", "description": "Estudo de modelagem de uma base histórica de indicadores com consultas por período e unidade, usando estruturas fictícias.", "images": [pipelineArtwork.url], "metrics": [], "tools": ["T-SQL"], "demonstration": true, "highlights": ["Organização por período e unidade", "Agregação de indicadores", "Consultas para acompanhamento histórico"]},
+  {"id": "demo-python-validacao", "name": "Validação Automatizada de Bases", "creatorId": "3", "description": "Estudo de automação para identificar campos ausentes e registros duplicados antes da geração de relatórios. Arquivos e dados fictícios.", "images": [pipelineArtwork.url], "metrics": [], "tools": ["Python"], "demonstration": true, "highlights": ["Verificação de campos obrigatórios", "Identificação de duplicidades", "Separação de registros para revisão"]},
+
   {
     id: 'demo-sql-funil',
     name: 'Modelagem de Funil Admissional',
     creatorId: '3',
     description: 'Estudo demonstrativo de uma consulta T-SQL para consolidar candidatos por etapa do funil. O exemplo usa CTEs, agregações condicionais e uma estrutura de dados totalmente fictícia.',
-    images: [],
+    images: [pipelineArtwork.url],
     metrics: [],
     tools: ['T-SQL', 'SQL Server', 'Modelagem de Dados'],
     demonstration: true,
@@ -222,7 +231,7 @@ FROM funil;`,
     name: 'Reconciliação e Qualidade de Dados',
     creatorId: '3',
     description: 'Exemplo demonstrativo de validação em T-SQL para localizar registros duplicados e divergências entre duas bases fictícias antes da atualização de um relatório.',
-    images: [],
+    images: [pipelineArtwork.url],
     metrics: [],
     tools: ['T-SQL', 'ETL', 'Data Quality'],
     demonstration: true,
@@ -261,7 +270,7 @@ ORDER BY chave_externa;`,
     name: 'Consolidação de Bases com Pandas',
     creatorId: '3',
     description: 'Estudo demonstrativo de automação em Python para combinar arquivos fictícios, padronizar colunas e gerar uma base consolidada para análise.',
-    images: [],
+    images: [pipelineArtwork.url],
     metrics: [],
     tools: ['Python', 'Pandas', 'Automação'],
     demonstration: true,
@@ -292,7 +301,7 @@ consolidado.to_csv("base_consolidada_exemplo.csv", index=False)`,
     name: 'Coleta Web Estruturada',
     creatorId: '3',
     description: 'Exemplo conceitual de automação com Python e Playwright para ler linhas de uma tabela em uma página fictícia e organizar o resultado em uma estrutura de dados.',
-    images: [],
+    images: [pipelineArtwork.url],
     metrics: [],
     tools: ['Python', 'Playwright', 'RPA'],
     demonstration: true,
@@ -447,6 +456,8 @@ print(f"✓ {len(df)} registros processados")`,
   profileBio: 'Analista de Dados & Automação de Processos com quase 5 anos de experiência no desenvolvimento de soluções end-to-end para inteligência de negócios e analytics operacional. Especialista na criação de pipelines de dados eficientes utilizando T-SQL avançado, modelagem de dados e dashboards interativos em Power BI com personalização visual em HTML/CSS. Sólida atuação na automação de rotinas e web scraping com Python (Pandas, Selenium, Playwright, Streamlit), focando na otimização de processos, integração de sistemas e suporte à tomada de decisão estratégica.',
   profileShortBio: 'Transformo processos complexos e grandes volumes de dados em dashboards estratégicos e automações eficientes. Apaixonado por resolver problemas de negócio através de código limpo, visualização de dados intuitiva e otimização de rotinas.',
   profilePhoto: '/Guilherme.png',
+  profileAge: '24',
+  aboutMePhoto: '',
   aboutMeTitle: 'Sobre Mim',
   aboutMeText: 'Sou especialista em transformar dados brutos e processos manuais em inteligência estratégica e rotinas automatizadas. Com forte bagagem em T-SQL, Power BI e Python, atuo desde a engenharia das consultas e modelagem de métricas operacionais até a construção de interfaces e robôs de automação (RPA).\n\nBusco sempre unir eficiência técnica com excelente experiência visual, utilizando desde recursos avançados de DAX até customizações visuais para entregar painéis funcionais e de alto impacto para o negócio.',
   linkedinUrl: 'https://www.linkedin.com/in/guilherme-santiago',

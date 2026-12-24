@@ -1,137 +1,90 @@
-import { motion } from 'framer-motion';
-import { Bot, Zap, Code2, Sparkles } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Bot, Database, FileCode2, GitBranch, Layers3, Terminal, Workflow, Zap } from 'lucide-react';
 import { useAdmin } from '@/contexts/AdminContext';
-import GalaxyParticles from '@/components/GalaxyParticles';
-import pythonHero from '@/assets/python-automation-hero.jpg';
+import { Button } from '@/components/ui/button';
+import CodeBlock from './CodeBlock';
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.6 },
-};
+const stages = [
+  { icon: Database, title: 'Entrada', detail: 'Bases & fontes de dados', tone: 'text-primary' },
+  { icon: Workflow, title: 'Processamento', detail: 'Python & regras de negócio', tone: 'text-accent' },
+  { icon: Layers3, title: 'Entrega', detail: 'Dados prontos para análise', tone: 'text-signal' },
+];
+const cardIcons = [Database, Bot, Workflow];
 
-const AutomacoesPage = () => {
+export default function AutomacoesPage() {
   const { isAdmin, content, updateContent } = useAdmin();
+  const reduce = useReducedMotion();
+  const reveal = (delay = 0) => ({
+    initial: reduce ? false as const : { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: 0.5, delay },
+  });
 
-  return (
-    <div className="space-y-16">
-      {/* Hero */}
-      <section className="relative rounded-3xl overflow-hidden border border-border/40">
-        <img src={pythonHero} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/80 to-background/60" />
-        <GalaxyParticles />
-        <div className="relative z-10 px-8 md:px-16 py-14 md:py-20">
-          <motion.span initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-semibold tracking-widest uppercase mb-5">
-            <Bot className="w-3.5 h-3.5" />
-            {isAdmin ? (
-              <input className="bg-transparent outline-none border-b border-accent/40 text-accent text-xs font-semibold uppercase" value={content.pythonTag} onChange={(e) => updateContent({ pythonTag: e.target.value })} />
-            ) : content.pythonTag}
-          </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="font-display font-bold text-4xl md:text-5xl text-foreground">
-            {isAdmin ? (
-              <input className="w-full bg-transparent outline-none border-b border-border/50 focus:border-accent font-display font-bold text-4xl md:text-5xl text-foreground" value={content.pythonTitle} onChange={(e) => updateContent({ pythonTitle: e.target.value })} />
-            ) : (
-              <>{content.pythonTitle.split(' ').slice(0, -1).join(' ')} <span className="text-gradient">{content.pythonTitle.split(' ').slice(-1)}</span></>
-            )}
-          </motion.h1>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mt-5 text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            {isAdmin ? (
-              <textarea className="w-full min-h-[100px] bg-transparent border border-border/50 rounded-xl p-3 text-muted-foreground text-base outline-none focus:border-accent resize-y" value={content.pythonDescription} onChange={(e) => updateContent({ pythonDescription: e.target.value })} />
-            ) : content.pythonDescription}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Cards */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {content.pythonCards.map((card, i) => (
-          <motion.div key={card.id} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="glass-card rounded-2xl p-7 border border-border/40 hover:border-accent/40 hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 w-full h-1 gradient-accent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="inline-block px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-semibold mb-4">
-              {isAdmin ? (
-                <input className="bg-transparent outline-none text-accent text-xs font-semibold w-20" value={card.tag} onChange={(e) => updateContent({ pythonCards: content.pythonCards.map(c => c.id === card.id ? { ...c, tag: e.target.value } : c) })} />
-              ) : card.tag}
-            </span>
-            <h3 className="font-display font-bold text-xl text-foreground">
-              {isAdmin ? (
-                <input className="w-full bg-transparent outline-none border-b border-border/40 focus:border-accent font-display font-bold text-xl text-foreground" value={card.title} onChange={(e) => updateContent({ pythonCards: content.pythonCards.map(c => c.id === card.id ? { ...c, title: e.target.value } : c) })} />
-              ) : card.title}
-            </h3>
-            <p className="text-sm text-accent/80 font-medium mt-0.5">
-              {isAdmin ? (
-                <input className="w-full bg-transparent outline-none border-b border-border/40 focus:border-accent text-sm text-accent/80" value={card.subtitle} onChange={(e) => updateContent({ pythonCards: content.pythonCards.map(c => c.id === card.id ? { ...c, subtitle: e.target.value } : c) })} />
-              ) : card.subtitle}
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              {isAdmin ? (
-                <textarea className="w-full min-h-[80px] bg-transparent border border-border/40 rounded-lg p-2 text-sm text-muted-foreground outline-none focus:border-accent resize-y" value={card.desc} onChange={(e) => updateContent({ pythonCards: content.pythonCards.map(c => c.id === card.id ? { ...c, desc: e.target.value } : c) })} />
-              ) : card.desc}
-            </p>
-          </motion.div>
-        ))}
-      </section>
-
-      {/* Code block + Impact */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <motion.div {...fadeUp} className="rounded-2xl overflow-hidden border border-border/40 shadow-2xl">
-          <div className="flex items-center gap-2 px-5 py-3 bg-card/90 border-b border-border/40">
-            <span className="w-3 h-3 rounded-full bg-destructive/70" />
-            <span className="w-3 h-3 rounded-full bg-amber-400/70" />
-            <span className="w-3 h-3 rounded-full bg-accent/70" />
-            <span className="ml-3 text-xs text-muted-foreground font-mono flex items-center gap-1.5">
-              <Code2 className="w-3.5 h-3.5" />
-              {isAdmin ? (
-                <input className="bg-transparent outline-none border-b border-border/40 focus:border-accent text-xs font-mono text-muted-foreground" value={content.pythonCodeFilename} onChange={(e) => updateContent({ pythonCodeFilename: e.target.value })} />
-              ) : content.pythonCodeFilename}
-            </span>
-          </div>
-          {isAdmin ? (
-            <textarea
-              className="w-full min-h-[320px] bg-[hsl(222,47%,6%)] p-6 font-mono text-sm text-teal-light outline-none resize-y"
-              value={content.pythonCode}
-              onChange={(e) => updateContent({ pythonCode: e.target.value })}
-            />
-          ) : (
-            <pre className="bg-[hsl(222,47%,6%)] p-6 font-mono text-sm text-teal-light overflow-x-auto leading-relaxed min-h-[320px]">
-              <code>{content.pythonCode}</code>
-            </pre>
-          )}
+  return <div className="pb-14 md:pb-20">
+    <section className="overview-hero border-b border-border pb-10 pt-8 md:pb-14 md:pt-12">
+      <div className="mb-9 flex items-center justify-between gap-4 font-mono text-[10px] text-muted-foreground">
+        <span className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-accent" />AUTOMATION / ENGINEERING</span>
+        <span className="hidden sm:block">MENOS ROTINA. MAIS INTELIGÊNCIA.</span>
+      </div>
+      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] xl:gap-16">
+        <motion.div {...reveal()} className="min-w-0">
+          <div className="mb-5 flex items-center gap-2 font-mono text-xs text-accent"><Bot className="size-4" />{isAdmin ? <input aria-label="Etiqueta de automações" className="admin-inline" value={content.pythonTag} onChange={e => updateContent({ pythonTag: e.target.value })} /> : content.pythonTag}</div>
+          <h1 className="hero-heading max-w-xl font-semibold">{isAdmin ? <input aria-label="Título de automações" className="admin-inline" value={content.pythonTitle} onChange={e => updateContent({ pythonTitle: e.target.value })} /> : content.pythonTitle}<span className="text-primary">.</span></h1>
+          <div className="mt-6 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">{isAdmin ? <textarea aria-label="Descrição de automações" className="admin-inline min-h-[140px] resize-y" value={content.pythonDescription} onChange={e => updateContent({ pythonDescription: e.target.value })} /> : content.pythonDescription}</div>
+          <div className="mt-6 flex flex-wrap gap-2">{['Python', 'Pandas', 'Selenium', 'Playwright', 'RPA'].map(tool => <span key={tool} className="tech-badge px-3 py-1.5">{tool}</span>)}</div>
+          <Button asChild variant="outline" className="mt-8 h-11 gap-3"><a href="#automation-code">Explorar o código <ArrowDown className="size-4" /></a></Button>
         </motion.div>
-
-        <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.15 }} className="glass-card rounded-2xl p-8 border border-border/40">
-          <h3 className="font-display font-bold text-2xl text-foreground mb-6 flex items-center gap-2">
-            <Zap className="w-6 h-6 text-accent" />
-            {isAdmin ? (
-              <input className="bg-transparent outline-none border-b border-border/40 focus:border-accent font-display font-bold text-2xl text-foreground" value={content.pythonImpactTitle} onChange={(e) => updateContent({ pythonImpactTitle: e.target.value })} />
-            ) : content.pythonImpactTitle}
-          </h3>
-          <div className="space-y-5">
-            {content.pythonImpactItems.map((item) => (
-              <div key={item.id} className="flex gap-4">
-                <div className="shrink-0 w-9 h-9 rounded-xl gradient-accent flex items-center justify-center mt-0.5">
-                  <Sparkles className="w-4 h-4 text-primary-foreground" />
-                </div>
-                <div>
-                  {isAdmin ? (
-                    <>
-                      <input className="w-full bg-transparent outline-none border-b border-border/40 focus:border-accent font-semibold text-foreground" value={item.t} onChange={(e) => updateContent({ pythonImpactItems: content.pythonImpactItems.map(x => x.id === item.id ? { ...x, t: e.target.value } : x) })} />
-                      <input className="w-full bg-transparent outline-none border-b border-border/40 focus:border-accent text-sm text-muted-foreground mt-1" value={item.d} onChange={(e) => updateContent({ pythonImpactItems: content.pythonImpactItems.map(x => x.id === item.id ? { ...x, d: e.target.value } : x) })} />
-                    </>
-                  ) : (
-                    <>
-                      <p className="font-semibold text-foreground">{item.t}</p>
-                      <p className="text-sm text-muted-foreground mt-0.5">{item.d}</p>
-                    </>
-                  )}
-                </div>
+        <motion.div {...reveal(0.1)} className="architecture-console technical-panel min-w-0">
+          <div className="console-bar"><span className="flex items-center gap-2"><Terminal className="size-3.5" />automation.pipeline</span><span className="text-accent">FLUXO CONCEITUAL</span></div>
+          <div className="console-grid p-5 md:p-7">
+            <div className="mb-6 flex items-center justify-between font-mono text-[10px] text-muted-foreground"><span>DA FONTE À ENTREGA</span><GitBranch className="size-4" /></div>
+            {stages.map((stage, index) => <div key={stage.title}>
+              <div className="automation-node flex items-center gap-4 rounded-md border border-border bg-background/95 p-4">
+                <div className={`flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-secondary/40 ${stage.tone}`}><stage.icon className="size-5" /></div>
+                <div className="min-w-0 flex-1"><h2 className="text-sm font-semibold">{stage.title}</h2><p className="mt-1 font-mono text-[10px] leading-5 text-muted-foreground">{stage.detail}</p></div>
+                <span className="font-mono text-xs text-muted-foreground/60">0{index + 1}</span>
               </div>
-            ))}
+              {index < stages.length - 1 && <div aria-hidden="true" className="flow-connector ml-9 h-7 w-px bg-border" />}
+            </div>)}
+            <div className="mt-6 border-t border-border pt-4 font-mono text-[10px] leading-6"><span className="text-muted-foreground">$ </span><span className="text-code">transformar tarefas em processos</span><span aria-hidden="true" className="terminal-cursor ml-1 inline-block h-3 w-1.5 translate-y-0.5 bg-accent" /></div>
           </div>
+          <div className="console-bar border-t border-border"><span>COLETAR → TRATAR → ENTREGAR</span><Workflow className="size-3.5 text-primary" /></div>
         </motion.div>
-      </section>
-    </div>
-  );
-};
+      </div>
+    </section>
 
-export default AutomacoesPage;
+    <section aria-labelledby="automation-solutions" className="py-10 md:py-14">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><span className="eyebrow">01 / APLICAÇÕES</span><h2 id="automation-solutions" className="mt-3 text-2xl font-semibold">Automação aplicada ao negócio<span className="text-primary">.</span></h2></div><span className="font-mono text-[10px] text-muted-foreground">PROCESSOS / DADOS / INTEGRAÇÕES</span></div>
+      <div className="grid gap-4 md:grid-cols-3">{content.pythonCards.map((card, index) => {
+        const Icon = cardIcons[index % cardIcons.length];
+        const edit = (patch: Partial<typeof card>) => updateContent({ pythonCards: content.pythonCards.map(c => c.id === card.id ? { ...c, ...patch } : c) });
+        return <motion.article key={card.id} {...reveal(index * 0.06)} className="automation-card technical-panel group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card p-6 md:p-7">
+          <div className="mb-7 flex items-center justify-between"><div className="automation-icon flex size-11 items-center justify-center rounded-md border border-primary/20 bg-primary/5 text-primary"><Icon className="size-5" /></div><span className="font-mono text-xs text-muted-foreground/50">0{index + 1}</span></div>
+          <div className="mb-3 font-mono text-[10px] uppercase tracking-wider text-accent">{isAdmin ? <input aria-label={`Etiqueta da automação ${index + 1}`} className="admin-inline" value={card.tag} onChange={e => edit({ tag: e.target.value })} /> : card.tag}</div>
+          <h3 className="text-lg font-semibold">{isAdmin ? <input aria-label={`Título da automação ${index + 1}`} className="admin-inline" value={card.title} onChange={e => edit({ title: e.target.value })} /> : card.title}</h3>
+          <p className="mt-2 text-xs text-primary">{isAdmin ? <input aria-label={`Subtítulo da automação ${index + 1}`} className="admin-inline" value={card.subtitle} onChange={e => edit({ subtitle: e.target.value })} /> : card.subtitle}</p>
+          <div className="mt-4 flex-1 text-sm leading-7 text-muted-foreground">{isAdmin ? <textarea aria-label={`Descrição da automação ${index + 1}`} className="admin-inline min-h-[110px] resize-y" value={card.desc} onChange={e => edit({ desc: e.target.value })} /> : card.desc}</div>
+          <div aria-hidden="true" className="mt-6 flex items-center justify-between border-t border-border pt-4 font-mono text-[10px] text-muted-foreground"><span>PYTHON / AUTOMATION</span><ArrowUpRight className="automation-arrow size-4 text-accent" /></div>
+        </motion.article>;
+      })}</div>
+    </section>
+
+    <section id="automation-code" aria-labelledby="automation-code-title" className="scroll-mt-24 border-t border-border pt-10 md:pt-14">
+      <div className="mb-7"><span className="eyebrow">02 / POR DENTRO DA SOLUÇÃO</span><h2 id="automation-code-title" className="mt-3 text-2xl font-semibold">Código, processo e resultado<span className="text-primary">.</span></h2></div>
+      <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <motion.div {...reveal()} className="min-w-0">
+          {isAdmin ? <div className="code-window"><div className="flex items-center gap-2 border-b border-border p-4"><FileCode2 className="size-4 shrink-0 text-primary" /><input aria-label="Nome do arquivo Python" className="admin-inline font-mono text-xs" value={content.pythonCodeFilename} onChange={e => updateContent({ pythonCodeFilename: e.target.value })} /></div><textarea aria-label="Código Python" className="min-h-[380px] w-full resize-y bg-background p-5 font-mono text-xs leading-7 text-code outline-none focus-visible:ring-1 focus-visible:ring-primary" value={content.pythonCode} onChange={e => updateContent({ pythonCode: e.target.value })} /></div> : <CodeBlock code={content.pythonCode} filename={content.pythonCodeFilename} />}
+          <p className="mt-3 font-mono text-[10px] leading-5 text-muted-foreground">VISUALIZAÇÃO DO CÓDIGO / NÃO EXECUTA NO NAVEGADOR</p>
+        </motion.div>
+        <motion.div {...reveal(0.08)} className="technical-panel overflow-hidden rounded-lg border border-border bg-card">
+          <div className="border-b border-border p-6"><span className="eyebrow">VALOR PARA O NEGÓCIO</span><h3 className="mt-3 flex items-center gap-3 text-xl font-semibold"><Zap className="size-5 shrink-0 text-accent" />{isAdmin ? <input aria-label="Título do impacto" className="admin-inline" value={content.pythonImpactTitle} onChange={e => updateContent({ pythonImpactTitle: e.target.value })} /> : content.pythonImpactTitle}</h3></div>
+          <div className="divide-y divide-border">{content.pythonImpactItems.map((item, index) => {
+            const edit = (patch: Partial<typeof item>) => updateContent({ pythonImpactItems: content.pythonImpactItems.map(x => x.id === item.id ? { ...x, ...patch } : x) });
+            return <div key={item.id} className="automation-impact flex gap-4 p-6"><span className="pt-1 font-mono text-xs text-accent">0{index + 1}</span><div className="min-w-0 flex-1"><h4 className="text-sm font-semibold">{isAdmin ? <input aria-label={`Título do impacto ${index + 1}`} className="admin-inline" value={item.t} onChange={e => edit({ t: e.target.value })} /> : item.t}</h4><p className="mt-2 text-xs leading-6 text-muted-foreground">{isAdmin ? <input aria-label={`Descrição do impacto ${index + 1}`} className="admin-inline" value={item.d} onChange={e => edit({ d: e.target.value })} /> : item.d}</p></div></div>;
+          })}</div>
+        </motion.div>
+      </div>
+    </section>
+  </div>;
+}

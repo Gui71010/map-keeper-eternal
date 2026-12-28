@@ -210,6 +210,8 @@
   .overview-hero { background-image: linear-gradient(90deg, hsl(var(--border) / 0.15) 1px, transparent 1px); background-size: 80px 100%; }
   .stat-cell { transition: background-color 250ms; }
   .stat-cell:hover { background: hsl(var(--primary) / 0.04); }
+  .explore-card { transition: border-color 250ms, background-color 250ms; }
+  .explore-card:hover { border-color: hsl(var(--primary) / 0.45); background: hsl(var(--primary) / 0.04); }
 }
 @keyframes signal-sweep { to { background-position: -200% 0; } }
 @keyframes packet-flow { 0% { transform: translateY(0); } 100% { transform: translateY(50px); } }

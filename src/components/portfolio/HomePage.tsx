@@ -4,6 +4,7 @@ import { useAdmin } from '@/contexts/AdminContext';
 import { Button } from '@/components/ui/button';
 import ProjectCatalog from './ProjectCatalog';
 import TechArchitecture from './TechArchitecture';
+import PortfolioGuide from './PortfolioGuide';
 import workspaceArtwork from '@/assets/portfolio/workspace.asset.json';
 
 export default function HomePage({ onNavigate }: { onNavigate: (tab: string) => void }) {
@@ -37,6 +38,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (tab: string) => 
       </div>
     </section>
     <section aria-label="Indicadores profissionais" className="mb-12 grid grid-cols-2 border-b border-border md:mb-16 lg:grid-cols-4">{stats.map((stat, i) => <div className={`stat-cell px-4 py-7 md:px-7 ${i ? 'border-l border-border' : ''}`} key={stat.id}><span className="font-mono text-[10px] text-muted-foreground">0{i + 1} / EXPERIENCE & DELIVERY</span>{isAdmin ? <><input className="admin-inline mt-3 text-3xl font-semibold" value={stat.value} onChange={e => updateContent({ homeStats: stats.map(s => s.id === stat.id ? { ...s, value: e.target.value } : s) })} /><input className="admin-inline mt-2 text-xs" value={stat.label} onChange={e => updateContent({ homeStats: stats.map(s => s.id === stat.id ? { ...s, label: e.target.value } : s) })} /></> : <><p className="mt-3 font-mono text-3xl font-medium md:text-4xl">{stat.value}<span className="ml-2 text-sm text-primary">↗</span></p><p className="mt-2 text-xs text-muted-foreground">{stat.label}</p></>}</div>)}</section>
+    <PortfolioGuide onNavigate={onNavigate} />
     <section aria-labelledby="experience-title" className="mb-12 grid overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-[0.85fr_1.15fr]">
       <div className="border-b border-border p-7 lg:border-b-0 lg:border-r md:p-9"><span className="eyebrow">EXPERIÊNCIA / ATUAÇÃO ATUAL</span><div className="mt-5 flex items-center gap-3"><BriefcaseBusiness className="size-6 text-primary" /><h2 id="experience-title" className="text-xl font-semibold md:text-2xl">Analista de Business Intelligence</h2></div><p className="mt-3 flex items-center gap-2 text-sm text-accent"><span className="size-1.5 rounded-full bg-accent" />AeC · Atualmente</p><p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">Atualmente trabalho na AeC como Analista de Business Intelligence, conectando dados, análises e automação de processos.</p></div>
       <div className="flex flex-col justify-center gap-5 p-7 md:p-9">{[{ title: 'Análises & relatórios', text: 'Excel, Python e Power BI para analisar dados e criar relatórios que apoiam o negócio.' }, { title: 'Dados & modelagem', text: 'T-SQL e modelagem analítica para organizar informações e dar consistência aos indicadores.' }, { title: 'Automação de processos', text: 'Python e RPA para simplificar rotinas e integrar etapas do trabalho.' }].map((item, i) => <div className="flex gap-4" key={item.title}><span className="mt-1 font-mono text-xs text-primary">0{i + 1}</span><div><h3 className="text-sm font-medium">{item.title}</h3><p className="mt-1 text-xs leading-6 text-muted-foreground">{item.text}</p></div></div>)}</div>

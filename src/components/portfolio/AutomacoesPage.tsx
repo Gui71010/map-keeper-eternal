@@ -59,7 +59,7 @@ export default function AutomacoesPage() {
       <div className="grid gap-4 md:grid-cols-3">{content.pythonCards.map((card, index) => {
         const Icon = cardIcons[index % cardIcons.length];
         const edit = (patch: Partial<typeof card>) => updateContent({ pythonCards: content.pythonCards.map(c => c.id === card.id ? { ...c, ...patch } : c) });
-        return <motion.article key={card.id} {...reveal(index * 0.06)} className="automation-card technical-panel group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card p-6 md:p-7">
+        return <motion.article key={card.id} {...reveal(index * 0.06)} whileHover={reduce ? undefined : { y: -4, transition: { duration: 0.25, delay: 0 } }} className="automation-card technical-panel group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card p-6 md:p-7">
           <div className="mb-7 flex items-center justify-between"><div className="automation-icon flex size-11 items-center justify-center rounded-md border border-primary/20 bg-primary/5 text-primary"><Icon className="size-5" /></div><span className="font-mono text-xs text-muted-foreground/50">0{index + 1}</span></div>
           <div className="mb-3 font-mono text-[10px] uppercase tracking-wider text-accent">{isAdmin ? <input aria-label={`Etiqueta da automação ${index + 1}`} className="admin-inline" value={card.tag} onChange={e => edit({ tag: e.target.value })} /> : card.tag}</div>
           <h3 className="text-lg font-semibold">{isAdmin ? <input aria-label={`Título da automação ${index + 1}`} className="admin-inline" value={card.title} onChange={e => edit({ title: e.target.value })} /> : card.title}</h3>

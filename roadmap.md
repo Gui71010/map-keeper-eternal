@@ -7,4 +7,5 @@
 - [x] Refine contact presentation and modern restrained visual effects.
 - [x] Fill T-SQL/Python categories with clearly labelled demonstration projects.
 - [x] Verify desktop/mobile presentation and existing tests.
+- [x] Improve and verify the Automações presentation and effects.
 - [ ] Fix only the three selected access-rule findings — awaiting approval to replace admin sign-in and restrict message visibility.

@@ -197,6 +197,16 @@
   .about-portrait:hover img, .about-data:hover img { transform: scale(1.035); }
   .category-tab { transition: color 200ms, background-color 200ms, border-color 200ms; }
   .project-card:focus-within { border-color: hsl(var(--primary) / 0.6); }
+  .automation-card { transition: border-color 300ms ease, box-shadow 300ms ease; }
+  .automation-card:hover { border-color: hsl(var(--primary) / 0.4); box-shadow: var(--shadow-console); }
+  .automation-icon { transition: transform 300ms ease, color 300ms ease, border-color 300ms ease, background-color 300ms ease; }
+  .automation-card:hover .automation-icon { transform: translateY(-2px) scale(1.04); color: hsl(var(--accent)); border-color: hsl(var(--accent) / 0.35); background: hsl(var(--accent) / 0.07); }
+  .automation-arrow { transition: transform 250ms ease, color 250ms ease; }
+  .automation-card:hover .automation-arrow { transform: translate(3px, -3px); color: hsl(var(--primary)); }
+  .automation-node { transition: transform 250ms ease, border-color 250ms ease, background-color 250ms ease; }
+  .automation-node:hover { transform: translateX(4px); border-color: hsl(var(--primary) / 0.45); background: hsl(var(--secondary) / 0.35); }
+  .automation-impact { box-shadow: inset 2px 0 transparent; transition: background-color 250ms ease, box-shadow 250ms ease; }
+  .automation-impact:hover { background: hsl(var(--primary) / 0.035); box-shadow: inset 2px 0 hsl(var(--accent) / 0.8); }
   .overview-hero { background-image: linear-gradient(90deg, hsl(var(--border) / 0.15) 1px, transparent 1px); background-size: 80px 100%; }
   .stat-cell { transition: background-color 250ms; }
   .stat-cell:hover { background: hsl(var(--primary) / 0.04); }
@@ -207,4 +217,4 @@
 @media (min-width: 1500px) { .hero-heading { font-size: 52px; } }
 @media (max-width: 1023px) { .hero-heading { font-size: 40px; } .portal-shell { padding-inline: 28px; } }
 @media (max-width: 639px) { .portal-shell { padding-inline: 20px; } .hero-heading { font-size: 30px; } .stat-cell:nth-child(3) { border-left: none; } .stat-cell:nth-child(n+3) { border-top: 1px solid hsl(var(--border)); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } .project-card:hover, .contact-channel:hover, .pipeline-node:hover, .layer-card:hover, .about-portrait:hover img, .about-data:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } .project-card:hover, .contact-channel:hover, .pipeline-node:hover, .layer-card:hover, .about-portrait:hover img, .about-data:hover img, .automation-card:hover .automation-icon, .automation-card:hover .automation-arrow, .automation-node:hover { transform: none; } }

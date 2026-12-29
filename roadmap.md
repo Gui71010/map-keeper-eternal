@@ -1,4 +1,5 @@
 # Current request
+- [x] Add restrained scroll-triggered reveals across portfolio pages and verify desktop/mobile.
 - [x] Add an exploration guide, competency overview and reading navigation; verify desktop and mobile.
 - [x] Remove category scroll arrows and add Excel filtering.
 - [x] Add illustrated editable Excel, SQL and Python demonstration studies.

@@ -15,10 +15,10 @@ export default function AutomacoesPage() {
   const { isAdmin, content, updateContent } = useAdmin();
   const reduce = useReducedMotion();
   const reveal = (delay = 0) => ({
-    initial: reduce ? false as const : { opacity: 0, y: 18 },
+    initial: reduce ? false as const : { opacity: 0, y: 24 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.15 },
-    transition: { duration: 0.5, delay },
+    viewport: { once: true, amount: 0.12 },
+    transition: { duration: 0.65, delay, ease: 'easeOut' as const },
   });
 
   return <div className="pb-14 md:pb-20">

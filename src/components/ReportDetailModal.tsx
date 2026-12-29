@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Trash2, ExternalLink, User, Tag, Eye } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Trash2, User, Tag, Eye } from 'lucide-react';
 import { Report, useAdmin } from '@/contexts/AdminContext';
 
 interface ReportDetailModalProps {
@@ -214,20 +214,12 @@ const ReportDetailModal = ({ report, creatorName, onClose, showMetrics = true, o
               </div>
             )}
 
-            {/* Link */}
-            <div>
-              <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider block mb-3">Link do Relatório</span>
-              {isAdmin ? (
+            {isAdmin && (
+              <div>
+                <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider block mb-3">Link do Relatório · não exibido no portfólio</span>
                 <input className="w-full p-3 rounded-xl border border-border bg-background text-foreground text-sm" value={report.link || ''} onChange={(e) => updateReport(report.id, { link: e.target.value })} />
-              ) : (
-                report.link ? (
-                  <a href={report.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl gradient-accent text-accent-foreground font-semibold text-sm hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
-                    <ExternalLink className="w-4 h-4" />
-                    Acessar relatório
-                  </a>
-                ) : null
-              )}
-            </div>
+              </div>
+            )}
 
             {isAdmin && (
               <button onClick={() => { removeReport(report.id); onClose(); }} className="text-destructive text-sm hover:underline flex items-center gap-1 mt-4">

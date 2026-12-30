@@ -1,4 +1,6 @@
 # Current request
+- [x] Incluir graduação em Ciência de Dados no perfil, sem instituição.
+- [x] Ajustar a proporção da foto do Sobre Mim e verificar desktop/mobile.
 - [x] Add restrained scroll-triggered reveals across portfolio pages and verify desktop/mobile.
 - [x] Add an exploration guide, competency overview and reading navigation; verify desktop and mobile.
 - [x] Remove category scroll arrows and add Excel filtering.

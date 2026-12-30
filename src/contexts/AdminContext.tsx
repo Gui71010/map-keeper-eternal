@@ -140,6 +140,7 @@ interface SiteContent {
   // Portfolio fields
   profileName: string;
   profileRole: string;
+  profileEducation: string;
   profileBio: string;
   profileShortBio: string;
   profilePhoto: string;
@@ -453,6 +454,7 @@ print(f"✓ {len(df)} registros processados")`,
   ],
   profileName: 'Guilherme Santiago',
   profileRole: 'Analista de Dados & Automação de Processos',
+  profileEducation: 'Graduação em Ciência de Dados · Em andamento',
   profileBio: 'Analista de Dados & Automação de Processos com quase 5 anos de experiência no desenvolvimento de soluções end-to-end para inteligência de negócios e analytics operacional. Especialista na criação de pipelines de dados eficientes utilizando T-SQL avançado, modelagem de dados e dashboards interativos em Power BI com personalização visual em HTML/CSS. Sólida atuação na automação de rotinas e web scraping com Python (Pandas, Selenium, Playwright, Streamlit), focando na otimização de processos, integração de sistemas e suporte à tomada de decisão estratégica.',
   profileShortBio: 'Transformo processos complexos e grandes volumes de dados em dashboards estratégicos e automações eficientes. Apaixonado por resolver problemas de negócio através de código limpo, visualização de dados intuitiva e otimização de rotinas.',
   profilePhoto: '/Guilherme.png',
